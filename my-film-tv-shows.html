@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Film TV Shows — Troy's Favorites</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Bookman Old Style', 'Bookman', 'URW Bookman L', serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    nav {
+      background: #fff;
+      padding: 15px 40px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav ul {
+      list-style: none;
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #203a43;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+    nav a:hover {
+      border-bottom: 2px solid #2c5364;
+    }
+    nav .logo {
+      font-size: 1.3rem;
+      margin-right: auto;
+      font-family: 'Bookman Old Style', serif;
+      font-weight: 700;
+    }
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #fff;
+      min-width: 150px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      border-radius: 6px;
+      top: 100%;
+      left: 0;
+      z-index: 101;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 12px 20px;
+      color: #203a43;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: background 0.2s ease;
+    }
+    .dropdown-content a:hover {
+      background: #f0f0f0;
+      border-bottom: 2px solid #2c5364;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      padding: 60px 40px;
+      background: linear-gradient(135deg, rgba(15, 32, 39, 0.95), rgba(44, 83, 100, 0.9));
+    }
+    .header h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    .header p {
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    /* Category Tabs */
+    .category-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 40px;
+      flex-wrap: wrap;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .category-btn {
+      padding: 12px 25px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-family: 'Bookman Old Style', serif;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .category-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+    .category-btn.active {
+      background: #fff;
+      color: #2c5364;
+      border-color: #fff;
+    }
+
+    /* Shows Container */
+    .shows-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Show Card */
+    .show-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      display: none;
+    }
+    .show-card.active {
+      display: block;
+    }
+    .show-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .show-poster {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #1a3a52, #2c5f7f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      overflow: hidden;
+    }
+    .show-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .show-info {
+      padding: 20px;
+    }
+    .show-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .show-year {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 12px;
+    }
+    .show-meta {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    .show-meta strong {
+      color: #fff;
+      display: block;
+    }
+    .show-synopsis {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    .video-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #2c5364, #2b6df6);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .video-link:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(43, 109, 246, 0.4);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2.5rem;
+      }
+      .shows-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .category-tabs {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><span class="logo">📺 Troy's Shows</span></li>
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#">Portals</a>
+        <div class="dropdown-content">
+          <a href="my-beats.html">My Beats</a>
+          <a href="my-film-movies.html">My Film Movies</a>
+          <a href="my-film-tv-shows.html">My Film TV Shows</a>
+        </div>
+      </li>
+      <li><a href="biography/biography-1.html">Biography</a></li>
+      <li><a href="blog-stories/blog-1.html">Blog</a></li>
+    </ul>
+  </nav>
+
+  <div class="header">
+    <h1>MY FILM TV SHOWS</h1>
+    <p>A Collection of My Favorite TV Series and Shows</p>
+  </div>
+
+  <div class="category-tabs">
+    <button class="category-btn active" data-category="all">All Shows</button>
+    <button class="category-btn" data-category="marvel">Marvel</button>
+    <button class="category-btn" data-category="anime">Anime</button>
+    <button class="category-btn" data-category="kdrama">K-Drama</button>
+    <button class="category-btn" data-category="fantasy-horror">Fantasy & Horror</button>
+    <button class="category-btn" data-category="horror">Horror</button>
+  </div>
+
+  <div class="shows-grid">
+    <!-- MARVEL SHOWS -->
+    <div class="show-card active" data-category="all marvel">
+      <div class="show-poster">⏱️</div>
+      <div class="show-info">
+        <div class="show-title">Loki</div>
+        <div class="show-year">2021 - Present</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Michael Waldron
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Tom Hiddleston, Sophia Di Martino, Owen Wilson
+        </div>
+        <div class="show-synopsis">
+          After being captured by the Time Variance Authority, the God of Mischief Loki is forced to help fix the timeline and encounters alternate versions of himself across dimensions.
+        </div>
+        <a href="https://www.youtube.com/embed/nW948Va-l10" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="show-card active" data-category="all marvel fantasy-horror">
+      <div class="show-poster">🧟</div>
+      <div class="show-info">
+        <div class="show-title">Marvel Zombies</div>
+        <div class="show-year">2024</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Bryan Andrews
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Hailee Steinfeld, Cobie Smulders, Lake Bell (Voice)
+        </div>
+        <div class="show-synopsis">
+          In an alternate universe where an infection turns heroes into zombies, survivors must navigate a world where the Avengers have become the greatest threat to humanity's existence.
+        </div>
+        <a href="https://www.youtube.com/embed/6yz1NTJW7hI" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <!-- K-DRAMA SHOWS -->
+    <div class="show-card active" data-category="all kdrama">
+      <div class="show-poster">🚌</div>
+      <div class="show-info">
+        <div class="show-title">Moving</div>
+        <div class="show-year">2023</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Park In-je
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Han Hyo-joo, Jo In-sung, Park Sung-woong
+        </div>
+        <div class="show-synopsis">
+          In a world where ordinary people suddenly gain superpowers, a group of friends must navigate their new abilities while dealing with mysterious forces that want to control them.
+        </div>
+        <a href="https://www.youtube.com/embed/LvhX5TKlyQ8" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="show-card active" data-category="all kdrama fantasy">
+      <div class="show-poster">🌊</div>
+      <div class="show-info">
+        <div class="show-title">Legend of the Blue Sea</div>
+        <div class="show-year">2016 - 2017</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Park Ji-won
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Lee Min-ho, Jun Ji-hyun, Lee Kwang-soo
+        </div>
+        <div class="show-synopsis">
+          A con artist falls in love with a mermaid who surfaces in search of her lost love, leading to a romantic and magical adventure that transcends worlds and time.
+        </div>
+        <a href="https://www.youtube.com/embed/s5cPXNpDr9I" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <!-- ANIME SHOWS -->
+    <div class="show-card active" data-category="all anime fantasy-horror">
+      <div class="show-poster">🎮</div>
+      <div class="show-info">
+        <div class="show-title">Arcane: League of Legends</div>
+        <div class="show-year">2021 - Present</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Christian Linke, Alex Yee
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Hailee Steinfeld, Ella Purnell, Kevin Alejandro (Voice)
+        </div>
+        <div class="show-synopsis">
+          In the utopian city of Piltover and the oppressed city of Zaun, two sisters find themselves on opposing sides of a conflict fueled by technology, magic, and class struggles.
+        </div>
+        <a href="https://www.youtube.com/embed/fXiHM-d0F0U" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <!-- BONUS SHOWS  -->
+    <div class="show-card active" data-category="all anime">
+      <div class="show-poster">⚔️</div>
+      <div class="show-info">
+        <div class="show-title">Attack on Titan</div>
+        <div class="show-year">2013 - 2023</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Hajime Isayama
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Yuki Kaji, Yui Ishikawa, Josh Grelle (Voice)
+        </div>
+        <div class="show-synopsis">
+          As titanic humanoid creatures attack humanity's last refuge, soldiers discover shocking truths about the world, leading to a mind-bending political and existential conflict.
+        </div>
+        <a href="https://www.youtube.com/embed/rB1DrHHJIHU" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="show-card active" data-category="all anime">
+      <div class="show-poster">💔</div>
+      <div class="show-info">
+        <div class="show-title">Your Name</div>
+        <div class="show-year">2016</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Makoto Shinkai
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Ryūnosuke Kamiki, Mone Kamishiraishi (Voice)
+        </div>
+        <div class="show-synopsis">
+          A boy and girl inexplicably swap bodies across time and distance, leading them to discover each other and a supernatural connection that transcends the boundaries of their worlds.
+        </div>
+        <a href="https://www.youtube.com/embed/Zw9r1Uk_sXI" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="show-card active" data-category="all anime fantasy-horror">
+      <div class="show-poster">🔮</div>
+      <div class="show-info">
+        <div class="show-title">Jujutsu Kaisen</div>
+        <div class="show-year">2020 - Present</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Gege Akutami
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Yuma Uchida, Asako Nishikawa (Voice)
+        </div>
+        <div class="show-synopsis">
+          A high school student swallows a cursed finger and joins a secret society of sorcerers to fight supernatural creatures and curses hidden in the shadows of the world.
+        </div>
+        <a href="https://www.youtube.com/embed/h3rkXJcH-Hg" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <!-- HORROR SHOWS -->
+    <div class="show-card active" data-category="all horror">
+      <div class="show-poster">🧛</div>
+      <div class="show-info">
+        <div class="show-title">The Vampire Diaries</div>
+        <div class="show-year">2009 - 2017</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Julie Plec
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Nina Dobrev, Paul Wesley, Ian Somerhalder
+        </div>
+        <div class="show-synopsis">
+          A teenage girl is swept into a supernatural world of vampires and spirits in a small town with a dark secret. Packed with action, romance, and horror in equal measure.
+        </div>
+        <a href="https://www.youtube.com/embed/X_PZMb6h-bE" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="show-card active" data-category="all horror">
+      <div class="show-poster">👁️</div>
+      <div class="show-info">
+        <div class="show-title">Stranger Things</div>
+        <div class="show-year">2016 - 2022</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> The Duffer Brothers
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Winona Ryder, David Harbour, Millie Bobby Brown
+        </div>
+        <div class="show-synopsis">
+          When a young boy goes missing in the 1980s, a group of kids encounter government conspiracy and terrifying supernatural creatures lurking in an alternate dimension.
+        </div>
+        <a href="https://www.youtube.com/embed/b9ncM1qanEc" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="show-card active" data-category="all horror">
+      <div class="show-poster">🔪</div>
+      <div class="show-info">
+        <div class="show-title">American Horror Story</div>
+        <div class="show-year">2011 - Present</div>
+        <div class="show-meta">
+          <strong>Creator:</strong> Ryan Murphy, Brad Falchuk
+        </div>
+        <div class="show-meta">
+          <strong>Cast:</strong> Sarah Paulson, Jessica Lange, Evan Peters
+        </div>
+        <div class="show-synopsis">
+          An anthology series that explores different horror scenarios each season, from haunted houses to psychological terror. A masterclass in American gothic horror.
+        </div>
+        <a href="https://www.youtube.com/embed/PBjJWG6NjXk" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2026 Troy Winter Andrada | My Film TV Shows Collection</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        // Update active button
+        document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        // Filter shows
+        const category = this.dataset.category;
+        document.querySelectorAll('.show-card').forEach(card => {
+          if (category === 'all') {
+            card.classList.add('active');
+          } else {
+            const cardCategories = card.dataset.category.split(' ');
+            if (cardCategories.includes(category)) {
+              card.classList.add('active');
+            } else {
+              card.classList.remove('active');
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

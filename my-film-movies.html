@@ -1,0 +1,480 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>My Film Movies — Troy's Favorites</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html {
+      scroll-behavior: smooth;
+    }
+    body {
+      font-family: 'Bookman Old Style', 'Bookman', 'URW Bookman L', serif;
+      background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+      color: #fff;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+    nav {
+      background: #fff;
+      padding: 15px 40px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav ul {
+      list-style: none;
+      max-width: 1600px;
+      margin: 0 auto;
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    nav a {
+      color: #203a43;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 2px solid transparent;
+      transition: border-color 0.3s ease;
+    }
+    nav a:hover {
+      border-bottom: 2px solid #2c5364;
+    }
+    nav .logo {
+      font-size: 1.3rem;
+      margin-right: auto;
+      font-family: 'Bookman Old Style', serif;
+      font-weight: 700;
+    }
+    .dropdown {
+      position: relative;
+    }
+    .dropdown-content {
+      display: none;
+      position: absolute;
+      background: #fff;
+      min-width: 150px;
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+      border-radius: 6px;
+      top: 100%;
+      left: 0;
+      z-index: 101;
+    }
+    .dropdown-content a {
+      display: block;
+      padding: 12px 20px;
+      color: #203a43;
+      text-decoration: none;
+      border-bottom: 2px solid transparent;
+      transition: background 0.2s ease;
+    }
+    .dropdown-content a:hover {
+      background: #f0f0f0;
+      border-bottom: 2px solid #2c5364;
+    }
+    .dropdown:hover .dropdown-content {
+      display: block;
+    }
+
+    /* Header Section */
+    .header {
+      text-align: center;
+      padding: 60px 40px;
+      background: linear-gradient(135deg, rgba(15, 32, 39, 0.95), rgba(44, 83, 100, 0.9));
+    }
+    .header h1 {
+      font-size: 3.5rem;
+      font-weight: 900;
+      letter-spacing: 3px;
+      margin-bottom: 10px;
+    }
+    .header p {
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      opacity: 0.8;
+    }
+
+    /* Category Tabs */
+    .category-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      padding: 40px;
+      flex-wrap: wrap;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+    .category-btn {
+      padding: 12px 25px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-family: 'Bookman Old Style', serif;
+      font-weight: 600;
+      transition: all 0.3s ease;
+    }
+    .category-btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-color: rgba(255, 255, 255, 0.6);
+    }
+    .category-btn.active {
+      background: #fff;
+      color: #2c5364;
+      border-color: #fff;
+    }
+
+    /* Movies Container */
+    .movies-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 40px;
+      max-width: 1400px;
+      margin: 0 auto;
+    }
+
+    /* Movie Card */
+    .movie-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      backdrop-filter: blur(10px);
+      display: none;
+    }
+    .movie-card.active {
+      display: block;
+    }
+    .movie-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(255, 255, 255, 0.3);
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    .movie-poster {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, #1a3a52, #2c5f7f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      overflow: hidden;
+    }
+    .movie-poster img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .movie-info {
+      padding: 20px;
+    }
+    .movie-title {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: #fff;
+    }
+    .movie-year {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 12px;
+    }
+    .movie-meta {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 8px;
+      line-height: 1.6;
+    }
+    .movie-meta strong {
+      color: #fff;
+      display: block;
+    }
+    .movie-synopsis {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.8);
+      margin-bottom: 15px;
+      line-height: 1.5;
+    }
+    .video-link {
+      display: inline-block;
+      padding: 10px 20px;
+      background: linear-gradient(135deg, #2c5364, #2b6df6);
+      color: #fff;
+      text-decoration: none;
+      border-radius: 6px;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      font-size: 0.9rem;
+    }
+    .video-link:hover {
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(43, 109, 246, 0.4);
+    }
+
+    /* Footer */
+    .footer {
+      text-align: center;
+      padding: 40px;
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 768px) {
+      .header h1 {
+        font-size: 2.5rem;
+      }
+      .movies-grid {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .category-tabs {
+        padding: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <ul>
+      <li><span class="logo">🎬 Troy's Cinema</span></li>
+      <li><a href="index.html">Home</a></li>
+      <li class="dropdown">
+        <a href="#">Portals</a>
+        <div class="dropdown-content">
+          <a href="my-beats.html">My Beats</a>
+          <a href="my-film-movies.html">My Film Movies</a>
+          <a href="my-film-tv-shows.html">My Film TV Shows</a>
+        </div>
+      </li>
+      <li><a href="biography/biography-1.html">Biography</a></li>
+      <li><a href="blog-stories/blog-1.html">Blog</a></li>
+    </ul>
+  </nav>
+
+  <div class="header">
+    <h1>MY FILM MOVIES</h1>
+    <p>A Collection of My Favorite Movies Across All Genres</p>
+  </div>
+
+  <div class="category-tabs">
+    <button class="category-btn active" data-category="all">All Movies</button>
+    <button class="category-btn" data-category="action">Action</button>
+    <button class="category-btn" data-category="fantasy">Fantasy</button>
+    <button class="category-btn" data-category="anime">Anime</button>
+    <button class="category-btn" data-category="horror">Horror</button>
+    <button class="category-btn" data-category="romance">Romance</button>
+  </div>
+
+  <div class="movies-grid">
+    <!-- ACTION MOVIES -->
+    <div class="movie-card active" data-category="all action">
+      <div class="movie-poster">🦸‍♂️</div>
+      <div class="movie-info">
+        <div class="movie-title">Avengers: Endgame</div>
+        <div class="movie-year">2019</div>
+        <div class="movie-meta">
+          <strong>Directors:</strong> Anthony Russo, Joe Russo
+        </div>
+        <div class="movie-meta">
+          <strong>Cast:</strong> Robert Downey Jr., Chris Evans, Scarlett Johansson
+        </div>
+        <div class="movie-synopsis">
+          After the devastating events of Infinity War, the Avengers assemble once more to help reverse Thanos' actions and restore balance to the universe.
+        </div>
+        <a href="https://www.youtube.com/embed/TcMBFSGVi1c" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="movie-card active" data-category="all action fantasy">
+      <div class="movie-poster">⚡</div>
+      <div class="movie-info">
+        <div class="movie-title">Thor: Ragnarok</div>
+        <div class="movie-year">2017</div>
+        <div class="movie-meta">
+          <strong>Director:</strong> Taika Waititi
+        </div>
+        <div class="movie-meta">
+          <strong>Cast:</strong> Chris Hemsworth, Cate Blanchett, Mark Ruffalo
+        </div>
+        <div class="movie-synopsis">
+          Imprisoned on the other side of the universe, Thor must escape and race against time to prevent the destruction of his home world and the end of all civilization on Asgard.
+        </div>
+        <a href="https://www.youtube.com/embed/ue80QwXMRHg" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <!-- FANTASY MOVIES -->
+    <div class="movie-card active" data-category="all fantasy">
+      <div class="movie-poster">🐉</div>
+      <div class="movie-info">
+        <div class="movie-title">How to Train Your Dragon</div>
+        <div class="movie-year">2010</div>
+        <div class="movie-meta">
+          <strong>Directors:</strong> Dean DeBlois, Chris Sanders
+        </div>
+        <div class="movie-meta">
+          <strong>Cast:</strong> Jay Baruchel, America Ferrera, Gerard Butler (Voice)
+        </div>
+        <div class="movie-synopsis">
+          A young Viking reluctant to kill dragons befriends and flies a dangerous dragon's offspring, challenging his society's traditions and bridging two worlds through an unlikely friendship.
+        </div>
+        <a href="https://www.youtube.com/embed/oKiYuIsPxYk" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <!-- ANIME MOVIES -->
+    <div class="movie-card active" data-category="all anime action">
+      <div class="movie-poster">👹</div>
+      <div class="movie-info">
+        <div class="movie-title">Demon Slayer: Mugen Train</div>
+        <div class="movie-year">2020</div>
+        <div class="movie-meta">
+          <strong>Director:</strong> Haruo Sotozaki
+        </div>
+        <div class="movie-meta">
+          <strong>Cast:</strong> Natsuki Hanae, Daiki Yamashita, Hiro Shimono (Voice)
+        </div>
+        <div class="movie-synopsis">
+          Tanjiro and his companions face off against a powerful Upper Moon Demon aboard the Mugen Train, pushing their abilities to the limit in this emotional and action-packed adventure.
+        </div>
+        <a href="https://www.youtube.com/embed/GTgs8g-vN1c" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="movie-card active" data-category="all anime action">
+      <div class="movie-poster">🏴‍☠️</div>
+      <div class="movie-info">
+        <div class="movie-title">One Piece Film: Gold</div>
+        <div class="movie-year">2016</div>
+        <div class="movie-meta">
+          <strong>Director:</strong> Philippe Guyenne
+        </div>
+        <div class="movie-meta">
+          <strong>Cast:</strong> Mayumi Tanaka, Akemi Okamura, Kazuya Nakai (Voice)
+        </div>
+        <div class="movie-synopsis">
+          Luffy and his crew embark on a thrilling adventure in Gran Tesoro, a massive floating city made of gold, where they face treacherous challenges and a formidable enemy seeking revenge.
+        </div>
+        <a href="https://www.youtube.com/embed/FxBn0pxvbdY" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <!-- HORROR MOVIES -->
+    <div class="movie-card active" data-category="all horror">
+      <div class="movie-poster">👻</div>
+      <div class="movie-info">
+        <div class="movie-title">The Conjuring</div>
+        <div class="movie-year">2013</div>
+        <div class="movie-meta">
+          <strong>Director:</strong> James Wan
+        </div>
+        <div class="movie-meta">
+          <strong>Cast:</strong> Vera Farmiga, Patrick Wilson, Lili Taylor
+        </div>
+        <div class="movie-synopsis">
+          Paranormal investigators work to help a family plagued by a dark spirit in their farmhouse. A terrifying encounter based on true events that will keep you on the edge of your seat.
+        </div>
+        <a href="https://www.youtube.com/embed/k10ETZ41q5o" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="movie-card active" data-category="all horror">
+      <div class="movie-poster">💀</div>
+      <div class="movie-info">
+        <div class="movie-title">Hereditary</div>
+        <div class="movie-year">2018</div>
+        <div class="movie-meta">
+          <strong>Director:</strong> Ari Aster
+        </div>
+        <div class="movie-meta">
+          <strong>Cast:</strong> Toni Collette, Gabriel Byrne, Milly Shapiro
+        </div>
+        <div class="movie-synopsis">
+          When the matriarch of a family dies, her children begin experiencing terrifying supernatural phenomena. A psychological horror masterpiece exploring family trauma and dark secrets.
+        </div>
+        <a href="https://www.youtube.com/embed/V5bIy0pIbYw" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <!-- ROMANCE MOVIES -->
+    <div class="movie-card active" data-category="all romance">
+      <div class="movie-poster">💕</div>
+      <div class="movie-info">
+        <div class="movie-title">The Notebook</div>
+        <div class="movie-year">2004</div>
+        <div class="movie-meta">
+          <strong>Director:</strong> Nick Cassavetes
+        </div>
+        <div class="movie-meta">
+          <strong>Cast:</strong> Rachel McAdams, Ryan Gosling, James Garner
+        </div>
+        <div class="movie-synopsis">
+          A poor man and a wealthy woman fall in love against all odds and eventually get married. Their love story transcends time as an elderly man reads their story to his wife with dementia.
+        </div>
+        <a href="https://www.youtube.com/embed/FCJa0yHH5t0" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+
+    <div class="movie-card active" data-category="all romance">
+      <div class="movie-poster">💑</div>
+      <div class="movie-info">
+        <div class="movie-title">Titanic</div>
+        <div class="movie-year">1997</div>
+        <div class="movie-meta">
+          <strong>Director:</strong> James Cameron
+        </div>
+        <div class="movie-meta">
+          <strong>Cast:</strong> Leonardo DiCaprio, Kate Winslet, Billy Zane
+        </div>
+        <div class="movie-synopsis">
+          A romance blooms between a poor artist and a wealthy woman aboard the ill-fated RMS Titanic. An epic love story set against one of history's greatest tragedies.
+        </div>
+        <a href="https://www.youtube.com/embed/CHalrhQoXio" class="video-link" target="_blank">Watch Trailer</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>&copy; 2026 Troy Winter Andrada | My Film Movies Collection</p>
+  </div>
+
+  <script>
+    document.querySelectorAll('.category-btn').forEach(btn => {
+      btn.addEventListener('click', function() {
+        // Update active button
+        document.querySelectorAll('.category-btn').forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+
+        // Filter movies
+        const category = this.dataset.category;
+        document.querySelectorAll('.movie-card').forEach(card => {
+          if (category === 'all') {
+            card.classList.add('active');
+          } else {
+            const cardCategories = card.dataset.category.split(' ');
+            if (cardCategories.includes(category)) {
+              card.classList.add('active');
+            } else {
+              card.classList.remove('active');
+            }
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
